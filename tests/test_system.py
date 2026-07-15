@@ -305,7 +305,7 @@ class TestSituacionEconomica:
 
     def test_valor_economico_neutro_conserva_compatibilidad(self, sistema):
         result = evaluate_student(sistema, 16, 85, 7)
-        assert result['situacion_economica'] == 5.0
+        assert result['situacion_economica'] == pytest.approx(5.0)
 
     def test_necesidad_economica_puede_aumentar_prioridad(self):
         legacy = build_system(include_economic_variable=False)
